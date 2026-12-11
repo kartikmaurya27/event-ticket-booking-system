@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+
+# Database files
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+backend/data/
+
+# Coverage & Test artifacts
+coverage/
+*.bundle
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
