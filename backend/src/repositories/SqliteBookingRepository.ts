@@ -108,7 +108,7 @@ export class SqliteBookingRepository implements IBookingRepository {
       const bookingId = Number(insertResult.lastInsertRowid);
       const eventRow = this.db
         .prepare('SELECT * FROM events WHERE id = ?')
-        .get(input.eventId) as EventRow;
+        .get(input.eventId) as unknown as EventRow;
 
       this.db.exec('COMMIT');
 
@@ -188,7 +188,7 @@ export class SqliteBookingRepository implements IBookingRepository {
 
       const updatedEventRow = this.db
         .prepare('SELECT * FROM events WHERE id = ?')
-        .get(bookingRow.event_id) as EventRow;
+        .get(bookingRow.event_id) as unknown as EventRow;
 
       this.db.exec('COMMIT');
 

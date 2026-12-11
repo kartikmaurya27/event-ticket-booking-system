@@ -1,7 +1,8 @@
 import { NextFunction, Response } from 'express';
-import { BadRequestError, UnauthorizedError } from '../errors/AppError';
+import { UnauthorizedError } from '../errors/AppError';
 import { AuthenticatedRequest } from '../middleware/authMiddleware';
 import { BookingService } from '../services/BookingService';
+import { parsePositiveIntId } from '../utils/requestParams';
 
 /**
  * HTTP controller handling ticket booking, seat additions, user booking
@@ -13,7 +14,7 @@ export class BookingController {
   bookTickets = (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
     try {
       const userId = this.requireUserId(req);
-      const eventId = this.parseIdParam(req.params.id, 'event');
+      const eventId = parsePositiveIntId(req.params.id, 'event');
       const result = this.bookingService.bookTickets(userId, eventId, req.body?.tickets);
       res.status(201).json(result);
     } catch (err) {
@@ -23,7 +24,7 @@ export class BookingController {
 
   addSeats = (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
     try {
-      const eventId = this.parseIdParam(req.params.id, 'event');
+      const eventId = parsePositiveIntId(req.params.id, 'event');
       const event = this.bookingService.addSeats(eventId, req.body?.seats);
       res.status(200).json({ event });
     } catch (err) {
@@ -44,7 +45,7 @@ export class BookingController {
   cancelBooking = (req: AuthenticatedRequest, res: Response, next: NextFunction): void => {
     try {
       const userId = this.requireUserId(req);
-      const bookingId = this.parseIdParam(req.params.id, 'booking');
+      const bookingId = parsePositiveIntId(req.params.id, 'booking');
       const result = this.bookingService.cancelBooking(userId, bookingId);
       res.status(200).json(result);
     } catch (err) {
@@ -57,14 +58,5 @@ export class BookingController {
       throw new UnauthorizedError('Authentication required');
     }
     return req.user.userId;
-  }
-
-  private parseIdParam(rawId: string | string[], entity: string): number {
-    const idStr = Array.isArray(rawId) ? rawId[0] : rawId;
-    const id = Number(idStr);
-    if (!Number.isInteger(id) || id <= 0) {
-      throw new BadRequestError(`Invalid ${entity} ID`);
-    }
-    return id;
   }
 }

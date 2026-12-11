@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
-import { BadRequestError } from '../errors/AppError';
 import { EventService } from '../services/EventService';
+import { parsePositiveIntId } from '../utils/requestParams';
 
 /**
  * HTTP controller for event creation, listing, searching, updating, and deletion.
@@ -38,7 +38,7 @@ export class EventController {
 
   update = (req: Request, res: Response, next: NextFunction): void => {
     try {
-      const id = this.parseIdParam(req.params.id);
+      const id = parsePositiveIntId(req.params.id, 'event');
       const event = this.eventService.updateEvent(id, req.body ?? {});
       res.status(200).json({ event });
     } catch (err) {
@@ -48,20 +48,11 @@ export class EventController {
 
   remove = (req: Request, res: Response, next: NextFunction): void => {
     try {
-      const id = this.parseIdParam(req.params.id);
+      const id = parsePositiveIntId(req.params.id, 'event');
       this.eventService.deleteEvent(id);
       res.status(200).json({ message: 'Event deleted successfully' });
     } catch (err) {
       next(err);
     }
   };
-
-  private parseIdParam(rawId: string | string[]): number {
-    const idStr = Array.isArray(rawId) ? rawId[0] : rawId;
-    const id = Number(idStr);
-    if (!Number.isInteger(id) || id <= 0) {
-      throw new BadRequestError('Invalid event ID');
-    }
-    return id;
-  }
 }
