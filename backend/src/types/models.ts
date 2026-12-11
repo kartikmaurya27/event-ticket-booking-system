@@ -89,6 +89,29 @@ export interface EventSearchFilters {
   nowIso?: string;
 }
 
+export interface BookTicketsResult {
+  booking: BookingRecord;
+  event: EventRecord;
+}
+
+export interface CancelBookingResult {
+  booking: BookingRecord;
+  event: EventRecord;
+}
+
+export interface IBookingRepository {
+  createBookingAtomic(input: {
+    userId: number;
+    eventId: number;
+    tickets: number;
+    totalPrice: number;
+    bookedAt: string;
+  }): BookTicketsResult | null;
+  findById(id: number): BookingRecord | null;
+  findByUserId(userId: number): BookingWithEvent[];
+  cancelBookingAtomic(bookingId: number): CancelBookingResult | null;
+}
+
 export interface IUserRepository {
   findByEmail(email: string): User | null;
   findById(id: number): User | null;
