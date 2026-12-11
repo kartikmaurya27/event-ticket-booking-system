@@ -57,8 +57,52 @@ export interface BookingWithEvent extends BookingRecord {
   ticketPrice: number;
 }
 
+export interface CreateEventInput {
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+  seatsAvailable: number;
+}
+
+export interface UpdateEventInput {
+  eventCode?: string;
+  name?: string;
+  venue?: string;
+  category?: string;
+  dateTime?: string;
+  ticketPrice?: number;
+  seatsAvailable?: number;
+}
+
+export interface EventSearchFilters {
+  name?: string;
+  venue?: string;
+  category?: string;
+  startDate?: string;
+  endDate?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  upcomingOnly?: boolean;
+  nowIso?: string;
+}
+
 export interface IUserRepository {
   findByEmail(email: string): User | null;
   findById(id: number): User | null;
   create(input: { name: string; email: string; passwordHash: string; role: UserRole }): User;
+}
+
+export interface IEventRepository {
+  create(input: CreateEventInput): EventRecord;
+  findById(id: number): EventRecord | null;
+  findByCode(eventCode: string): EventRecord | null;
+  findUpcoming(nowIso: string): EventRecord[];
+  findAll(): EventRecord[];
+  search(filters: EventSearchFilters): EventRecord[];
+  update(id: number, input: UpdateEventInput): EventRecord | null;
+  delete(id: number): boolean;
+  addSeats(id: number, seatsToAdd: number): EventRecord | null;
 }
