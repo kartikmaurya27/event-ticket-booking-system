@@ -20,7 +20,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   const buttonLabel = started ? 'Event Started' : soldOut ? 'Sold Out' : 'Book';
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="flex flex-col justify-between rounded-2xl border border-mist bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div>
         <div className="flex items-center justify-between gap-2">
           <span
@@ -30,32 +30,30 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
           >
             {event.category}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600">
+          <span className="inline-flex items-center gap-1 rounded-md border border-mist bg-canvas px-2 py-0.5 font-mono text-xs font-medium text-cool-grey">
             <Tag className="h-3 w-3" />
             {event.eventCode}
           </span>
         </div>
 
-        <h3 className="mt-3 text-lg font-bold text-slate-900 line-clamp-2">{event.name}</h3>
+        <h3 className="mt-3 text-lg font-bold text-obsidian line-clamp-2">{event.name}</h3>
 
-        <div className="mt-3 space-y-2 text-sm text-slate-600">
+        <div className="mt-3 space-y-2 text-sm text-cool-grey">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
+            <MapPin className="h-4 w-4 shrink-0 text-cool-grey" />
             <span className="truncate">{event.venue}</span>
           </div>
           <div className="flex items-center gap-2">
-            <CalendarClock className="h-4 w-4 shrink-0 text-slate-400" />
+            <CalendarClock className="h-4 w-4 shrink-0 text-cool-grey" />
             <span>{formatDateTime(event.dateTime)}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 shrink-0 text-slate-400" />
+            <Users className="h-4 w-4 shrink-0 text-cool-grey" />
             <span
               className={
                 soldOut
-                  ? 'font-semibold text-rose-600'
-                  : event.seatsAvailable <= 10
-                  ? 'font-semibold text-amber-600'
-                  : 'text-slate-700'
+                  ? 'font-semibold text-ruby'
+                  : 'font-semibold text-mint'
               }
             >
               {soldOut ? '0 seats left' : `${event.seatsAvailable} seats available`}
@@ -64,10 +62,10 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+      <div className="mt-5 flex items-center justify-between border-t border-mist pt-4">
         <div>
-          <p className="text-xs text-slate-500">Ticket Price</p>
-          <p className="text-xl font-bold text-slate-900">{formatCurrency(event.ticketPrice)}</p>
+          <p className="text-xs text-cool-grey">Ticket Price</p>
+          <p className="text-xl font-bold text-obsidian">{formatCurrency(event.ticketPrice)}</p>
         </div>
 
         <button
@@ -75,9 +73,11 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
           disabled={disabled}
           onClick={() => onBookClick(event)}
           className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
-            disabled
-              ? 'cursor-not-allowed bg-slate-200 text-slate-500'
-              : 'bg-indigo-600 text-white shadow-sm hover:bg-indigo-700'
+            soldOut && !started
+              ? 'cursor-not-allowed border border-ruby/30 bg-ruby/10 text-ruby'
+              : started
+              ? 'cursor-not-allowed border border-mist bg-canvas text-cool-grey'
+              : 'bg-brand text-white shadow-sm hover:bg-brand-hover'
           }`}
         >
           {buttonLabel}

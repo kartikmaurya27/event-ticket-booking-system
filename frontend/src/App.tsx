@@ -184,7 +184,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-canvas text-obsidian">
       <Navbar
         user={user}
         activeTab={activeTab}
@@ -198,8 +198,8 @@ export function App() {
             role="status"
             className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-medium shadow-lg ${
               toast.type === 'success'
-                ? 'bg-emerald-600 text-white'
-                : 'bg-rose-600 text-white'
+                ? 'bg-mint text-white'
+                : 'bg-ruby text-white'
             }`}
           >
             {toast.type === 'success' ? (
@@ -215,18 +215,18 @@ export function App() {
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {activeTab === 'events' && (
           <div className="space-y-6">
-            <div className="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 p-6 text-white shadow-md sm:p-8">
+            <div className="rounded-3xl bg-gradient-to-r from-brand to-brand-hover p-6 text-white shadow-md sm:p-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                   <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
                     Discover Upcoming Live Events
                   </h1>
-                  <p className="mt-1.5 text-sm text-indigo-100">
+                  <p className="mt-1.5 text-sm text-white/80">
                     Search by venue, category, date, or price and reserve seats instantly.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white/15 px-5 py-3 text-center backdrop-blur-sm">
-                  <p className="text-xs font-medium uppercase tracking-wider text-indigo-100">
+                <div className="rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-center backdrop-blur-sm">
+                  <p className="text-xs font-medium uppercase tracking-wider text-white/75">
                     Available Shows
                   </p>
                   <p className="text-2xl font-bold">{events.length}</p>
@@ -237,16 +237,16 @@ export function App() {
             <SearchFilterBar onSearch={handleSearch} onReset={() => loadEvents(token)} />
 
             {loadingEvents ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
+              <div className="rounded-2xl border border-mist bg-surface p-12 text-center text-sm text-cool-grey">
                 Loading upcoming events...
               </div>
             ) : events.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-                <Calendar className="mx-auto h-10 w-10 text-slate-300" />
-                <h3 className="mt-3 text-base font-semibold text-slate-900">
+              <div className="rounded-2xl border border-dashed border-mist bg-surface p-12 text-center">
+                <Calendar className="mx-auto h-10 w-10 text-cool-grey/50" />
+                <h3 className="mt-3 text-base font-semibold text-obsidian">
                   No matching upcoming events
                 </h3>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-cool-grey">
                   Try adjusting your search filters or check back later.
                 </p>
               </div>
